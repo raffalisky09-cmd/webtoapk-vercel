@@ -37,7 +37,11 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       const error = await response.text();
-      return res.status(500).json({ error: 'GitHub API error', detail: error });
+      return res.status(500).json({
+        error: 'GitHub API error',
+        status: response.status,
+        detail: error
+      });
     }
 
     return res.status(200).json({ success: true, message: 'Build triggered' });
